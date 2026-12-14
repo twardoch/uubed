@@ -5,11 +5,13 @@ This directory contains research materials, development discussions, and experim
 ## Contents
 
 ### Development Conversations
+
 - `chat1.md` - Initial QuadB64 encoding concept exploration
 - `chat2.md` - Encoding strategy development and refinement
 - `matryoshka-research-gpt.md` - Matryoshka embeddings integration research
 
 ### Experimental Code
+
 - `voyemb.py` - Voyage embedding implementation (experimental)
 - `voyemb.txt` - Voyage embedding experiment notes
 

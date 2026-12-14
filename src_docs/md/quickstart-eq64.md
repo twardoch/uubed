@@ -4,8 +4,8 @@ title: Eq64 Quickstart
 
 # Eq64 — Full-precision lossless encoding
 
-Eq64 is the default method.  Every input byte becomes two QuadB64 characters;
-a `.` is inserted every 8 characters for readability.  It is the **only**
+Eq64 is the default method. Every input byte becomes two QuadB64 characters;
+a `.` is inserted every 8 characters for readability. It is the **only**
 method that supports `decode()`.
 
 ## Install

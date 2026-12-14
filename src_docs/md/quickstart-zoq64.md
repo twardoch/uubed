@@ -5,13 +5,13 @@ title: Zoq64 Quickstart
 # Zoq64 — Z-order / Morton code (8 characters)
 
 Zoq64 quantises each dimension to 2 bits, takes the first 16 dimensions, and
-interleaves their bits into a 32-bit Morton code.  The result is encoded as
+interleaves their bits into a 32-bit Morton code. The result is encoded as
 4 QuadB64 bytes (8 characters).
 
 **Always produces 8 characters regardless of embedding dimension.**
 
 The key property: vectors that are spatially close in the original embedding
-space share a common *prefix* of their Zoq64 code.  This enables efficient
+space share a common *prefix* of their Zoq64 code. This enables efficient
 prefix-range scans in databases that support ordered string indices.
 
 ## Install

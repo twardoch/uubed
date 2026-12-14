@@ -176,20 +176,22 @@ with Pool() as pool:
 ## Performance Tips
 
 1. **Use Native Acceleration**: Verify the Rust module is loaded:
+
    ```python
    import uubed
    print(f"Native acceleration: {uubed._has_native}")
    ```
 
-2. **Choose the Right Method**:
+1. **Choose the Right Method**:
+
    - `eq64`: Exact matches and full precision
    - `shq64`: Similarity search with compression
    - `t8q64`: Sparse embeddings
    - `zoq64`: Spatial queries, maximum compression
 
-3. **Batch Operations**: Process multiple embeddings together
+1. **Batch Operations**: Process multiple embeddings together
 
-4. **Pre-process Data**: Convert to uint8 once and reuse
+1. **Pre-process Data**: Convert to uint8 once and reuse
 
 ## Common Patterns
 

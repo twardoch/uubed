@@ -57,7 +57,7 @@ results = index.query(
 ## Similarity property
 
 Two embeddings with high cosine similarity produce Shq64 codes that differ
-in fewer bit positions (Hamming distance).  You can use Hamming distance on
+in fewer bit positions (Hamming distance). You can use Hamming distance on
 the codes as a fast pre-filter before computing exact cosine similarity.
 
 ```python

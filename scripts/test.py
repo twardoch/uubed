@@ -33,13 +33,14 @@ def check_test_dependencies() -> bool:
 
     try:
         import pytest
+
         print(f"✅ pytest version: {pytest.__version__}")
     except ImportError:
         print("❌ pytest not found")
         print("   Install with: pip install pytest")
         return False
 
-    if shutil.which('hatch'):
+    if shutil.which("hatch"):
         print("✅ hatch available for environment management")
     else:
         print("⚠️  hatch not found (optional for advanced testing)")
@@ -177,22 +178,26 @@ def type_check() -> bool:
 def main() -> None:
     """Main entry point."""
     parser = argparse.ArgumentParser(description="Run tests for the uubed project")
-    parser.add_argument("--coverage", action="store_true",
-                        help="Run tests with coverage reporting")
-    parser.add_argument("--verbose", "-v", action="store_true",
-                        help="Run tests in verbose mode")
-    parser.add_argument("--pattern", "-k",
-                        help="Run only tests matching this pattern")
-    parser.add_argument("--use-hatch", action="store_true",
-                        help="Use hatch to run tests in managed environment")
-    parser.add_argument("--lint", action="store_true",
-                        help="Run linting")
-    parser.add_argument("--format", action="store_true",
-                        help="Run code formatting")
-    parser.add_argument("--type-check", action="store_true",
-                        help="Run type checking")
-    parser.add_argument("--all", action="store_true",
-                        help="Run all checks (tests, lint, format, type-check)")
+    parser.add_argument(
+        "--coverage", action="store_true", help="Run tests with coverage reporting"
+    )
+    parser.add_argument(
+        "--verbose", "-v", action="store_true", help="Run tests in verbose mode"
+    )
+    parser.add_argument("--pattern", "-k", help="Run only tests matching this pattern")
+    parser.add_argument(
+        "--use-hatch",
+        action="store_true",
+        help="Use hatch to run tests in managed environment",
+    )
+    parser.add_argument("--lint", action="store_true", help="Run linting")
+    parser.add_argument("--format", action="store_true", help="Run code formatting")
+    parser.add_argument("--type-check", action="store_true", help="Run type checking")
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="Run all checks (tests, lint, format, type-check)",
+    )
 
     args = parser.parse_args()
 
@@ -208,7 +213,7 @@ def main() -> None:
     success = True
 
     if not any([args.lint, args.format, args.type_check]) or args.all:
-        if args.use_hatch and shutil.which('hatch'):
+        if args.use_hatch and shutil.which("hatch"):
             success &= run_tests_with_hatch(
                 coverage=args.coverage,
                 verbose=args.verbose,

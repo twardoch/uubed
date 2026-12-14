@@ -1,15 +1,13 @@
 site_name: uubed — Position-Safe Embedding Encoding
 site_description: >
-  High-performance position-safe encoding for embedding vectors.
-  Solves substring pollution in text search engines.
+  High-performance position-safe encoding for embedding vectors. Solves substring pollution in text search engines.
+
 site_url: https://twardoch.github.io/uubed/
 repo_url: https://github.com/twardoch/uubed
 repo_name: twardoch/uubed
 edit_uri: edit/main/src_docs/md/
-
 docs_dir: md
 site_dir: ../docs
-
 theme:
   name: material
   palette:
@@ -33,10 +31,8 @@ theme:
     - search.share
     - content.code.copy
     - content.code.annotate
-
 plugins:
   - search
-
 markdown_extensions:
   - admonition
   - pymdownx.details
@@ -48,7 +44,6 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
-
 nav:
   - Home: index.md
   - Architecture: architecture.md

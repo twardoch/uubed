@@ -47,13 +47,13 @@ title: Architecture
 ## Data flow
 
 1. **Input normalisation** — `encode()` accepts `np.ndarray`, `list[int]`,
-   or `bytes`.  Values must be in `[0, 255]`.
-2. **Method dispatch** — selects `eq64`, `shq64`, `t8q64`, or `zoq64`.
-3. **Native path** — PyO3 extension calls into Rust; single memcopy, no GIL
+   or `bytes`. Values must be in `[0, 255]`.
+1. **Method dispatch** — selects `eq64`, `shq64`, `t8q64`, or `zoq64`.
+1. **Native path** — PyO3 extension calls into Rust; single memcopy, no GIL
    contention for the encoding loop.
-4. **Python fallback** — pure-Python encoders activate if the wheel is absent
+1. **Python fallback** — pure-Python encoders activate if the wheel is absent
    (e.g. source installs on unsupported platforms).
-5. **Output** — a plain ASCII `str`, safe to store in any database field.
+1. **Output** — a plain ASCII `str`, safe to store in any database field.
 
 ## Position-safe alphabet design
 
@@ -70,7 +70,7 @@ Position mod 4 = 3  →  wxyz0123456789-_   (16 chars)
 A character valid at position 0 is invalid at position 1, 2, or 3.
 Therefore any substring of a QuadB64 string that is shorter than 4 characters
 is either all from one alphabet slot or crosses a boundary — neither can appear
-at the same position in a *different* embedding.  Elasticsearch full-text
+at the same position in a *different* embedding. Elasticsearch full-text
 tokenisation (which splits on non-word characters, spaces, etc.) cannot produce
 false matches.
 

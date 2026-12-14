@@ -4,9 +4,8 @@ body:
     attributes:
       value: |
         ## Integration Discussion
-        
-        Get help integrating uubed with your application, framework, or vector database.
 
+        Get help integrating uubed with your application, framework, or vector database.
   - type: dropdown
     id: integration-target
     attributes:
@@ -22,7 +21,6 @@ body:
         - Custom Application
     validations:
       required: true
-
   - type: textarea
     id: use-case
     attributes:
@@ -36,7 +34,6 @@ body:
         - What constraints do you have (storage, latency, etc.)?
     validations:
       required: true
-
   - type: textarea
     id: current-approach
     attributes:
@@ -47,7 +44,6 @@ body:
         - Code snippets you've tried
         - Integration attempts
         - Issues you've encountered
-
   - type: textarea
     id: specific-questions
     attributes:
@@ -59,13 +55,12 @@ body:
         - Performance optimization advice
         - Architecture recommendations
         - Code review requests
-
   - type: textarea
     id: environment
     attributes:
       label: Technical Environment
       description: Your technical stack and constraints
-      placeholder: |
+      placeholder: |-
         - Programming language(s):
         - Framework/platform:
         - Vector database/search engine:

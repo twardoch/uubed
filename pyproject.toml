@@ -6,26 +6,21 @@ build-backend = "hatchling.build"
 name = "uubed-project"
 description = "Main project hub for the uubed high-performance embedding encoding library"
 readme = "README.md"
-license = {text = "MIT"}
-authors = [
-    {name = "uubed contributors"}
-]
+license = { text = "MIT" }
+authors = [{ name = "uubed contributors" }]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Topic :: Software Development :: Libraries :: Python Modules",
-    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 requires-python = ">=3.10"
-dependencies = [
-    "numpy>=1.20.0",
-    "rich>=10.0.0",
-]
+dependencies = ["numpy>=1.20.0", "rich>=10.0.0"]
 dynamic = ["version"]
 
 [project.urls]
@@ -40,20 +35,21 @@ source = "vcs"
 version-file = "research/_version.py"
 
 [tool.hatch.build.targets.wheel]
-only-include = ["research/__init__.py", "research/_version.py", "research/voyemb.py"]
+only-include = [
+  "research/__init__.py",
+  "research/_version.py",
+  "research/voyemb.py",
+]
 
 [tool.hatch.envs.default]
-dependencies = [
-    "pytest>=7.0.0",
-    "pytest-cov>=4.0.0",
-]
+dependencies = ["pytest>=7.0.0", "pytest-cov>=4.0.0"]
 
 [tool.hatch.envs.docs]
 dependencies = [
-    "sphinx>=7.0.0",
-    "sphinx-book-theme>=1.0.0",
-    "sphinx-copybutton>=0.5.0",
-    "myst-parser>=2.0.0",
+  "sphinx>=7.0.0",
+  "sphinx-book-theme>=1.0.0",
+  "sphinx-copybutton>=0.5.0",
+  "myst-parser>=2.0.0",
 ]
 
 [tool.hatch.envs.docs.scripts]
@@ -63,14 +59,8 @@ serve = "python -m http.server --directory docs/build/html 8000"
 [tool.hatch.envs.default.scripts]
 test = "pytest {args:tests}"
 test-cov = "pytest --cov=research {args:tests}"
-cov-report = [
-    "- coverage combine",
-    "coverage report",
-]
-cov-html = [
-    "- coverage combine", 
-    "coverage html",
-]
+cov-report = ["- coverage combine", "coverage report"]
+cov-html = ["- coverage combine", "coverage html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -78,4 +68,10 @@ python_files = ["test_*.py", "*_test.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 [tool.hatch.build.targets.sdist]
-only-include = ["research/__init__.py", "research/voyemb.py", "tests", "README.md", "LICENSE"]
+only-include = [
+  "research/__init__.py",
+  "research/voyemb.py",
+  "tests",
+  "README.md",
+  "LICENSE",
+]

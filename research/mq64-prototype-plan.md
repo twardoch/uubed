@@ -1,7 +1,7 @@
 # Mq64 Prototype Implementation Plan
 
-**Target**: Proof-of-concept implementation of Mq64 encoding specification  
-**Timeline**: 4-6 weeks  
+**Target**: Proof-of-concept implementation of Mq64 encoding specification\
+**Timeline**: 4-6 weeks\
 **Scope**: Core functionality validation and performance baseline
 
 ## Phase 1: Foundation (Week 1-2)
@@ -11,6 +11,7 @@
 **Goal**: Create minimal working Mq64 encoder/decoder in Python
 
 **Deliverables**:
+
 ```python
 # Core prototype modules
 research/prototype/mq64_core.py       # Basic encoding/decoding logic
@@ -20,6 +21,7 @@ research/prototype/test_mq64.py       # Basic test suite
 ```
 
 **Key Functions**:
+
 ```python
 def mq64_encode(embedding: np.ndarray, levels: List[int]) -> str:
     """Core encoding function"""
@@ -37,6 +39,7 @@ def validate_mq64(encoded: str) -> bool:
 ### 1.2 Alphabet System Implementation
 
 **Unicode Character Sets**:
+
 ```python
 # Simplified alphabet system for prototype
 ALPHABETS = {
@@ -64,6 +67,7 @@ ALPHABETS = {
 ### 1.3 Test Data Generation
 
 **Matryoshka-like Test Data**:
+
 ```python
 def generate_matryoshka_embedding(dims: int, decay_factor: float = 0.8) -> np.ndarray:
     """
@@ -88,6 +92,7 @@ def generate_matryoshka_embedding(dims: int, decay_factor: float = 0.8) -> np.nd
 ### 2.1 Progressive Decoding Implementation
 
 **Progressive Decoding Algorithm**:
+
 ```python
 def mq64_decode_progressive(encoded: str, target_dims: int) -> np.ndarray:
     """
@@ -125,6 +130,7 @@ def mq64_decode_progressive(encoded: str, target_dims: int) -> np.ndarray:
 ### 2.2 Error Detection System
 
 **Level-wise Checksums**:
+
 ```python
 def compute_level_checksum(chunks: List[str], level: int) -> str:
     """
@@ -144,6 +150,7 @@ def compute_level_checksum(chunks: List[str], level: int) -> str:
 ### 2.3 Auto-Detection Logic
 
 **Matryoshka Pattern Recognition**:
+
 ```python
 def analyze_embedding_structure(embedding: np.ndarray) -> Dict[str, Any]:
     """
@@ -190,6 +197,7 @@ def analyze_embedding_structure(embedding: np.ndarray) -> Dict[str, Any]:
 ### 3.1 Real Model Integration
 
 **OpenAI Integration Test**:
+
 ```python
 def test_openai_integration():
     """Test with real OpenAI text-embedding-3-large model."""
@@ -233,6 +241,7 @@ def test_openai_integration():
 ### 3.2 Performance Benchmarking
 
 **Baseline Performance Tests**:
+
 ```python
 def benchmark_mq64_performance():
     """Benchmark Mq64 vs existing QuadB64 schemes."""
@@ -281,6 +290,7 @@ def benchmark_mq64_performance():
 ### 3.3 Position Safety Validation
 
 **Substring Pollution Tests**:
+
 ```python
 def test_position_safety():
     """Verify no substring matches across hierarchy levels."""
@@ -330,9 +340,10 @@ def test_position_safety():
 ### 4.1 Prototype Validation
 
 **Validation Checklist**:
+
 - [ ] Roundtrip accuracy: 100% bit-perfect reconstruction
 - [ ] Progressive decoding: Correct subsets at each level
-- [ ] Position safety: <1% false positive rate for substrings
+- [ ] Position safety: \<1% false positive rate for substrings
 - [ ] Performance baseline: Within 2x of Eq64 for equivalent operations
 - [ ] Memory efficiency: Constant memory usage for streaming operations
 - [ ] Error detection: >99% corruption detection rate
@@ -340,6 +351,7 @@ def test_position_safety():
 ### 4.2 Integration Examples
 
 **Vector Database Integration Prototype**:
+
 ```python
 def create_mq64_pinecone_example():
     """Example integration with Pinecone using Mq64."""
@@ -380,6 +392,7 @@ def create_mq64_pinecone_example():
 ### 4.3 Documentation
 
 **Prototype Documentation**:
+
 ```
 research/prototype/README.md
 ├── Installation and Setup
@@ -393,22 +406,25 @@ research/prototype/README.md
 ### 4.4 Next Steps Planning
 
 **Transition to Production Implementation**:
+
 1. **Rust Integration**: Port validated algorithms to uubed-rs
-2. **Python Bindings**: Create PyO3 bindings for performance
-3. **API Finalization**: Finalize public API based on prototype feedback
-4. **Extended Testing**: Comprehensive test suite with real models
-5. **Documentation**: Complete user documentation and tutorials
+1. **Python Bindings**: Create PyO3 bindings for performance
+1. **API Finalization**: Finalize public API based on prototype feedback
+1. **Extended Testing**: Comprehensive test suite with real models
+1. **Documentation**: Complete user documentation and tutorials
 
 ## Success Criteria
 
 **Prototype Success Metrics**:
+
 - [ ] **Functional**: All core operations working correctly
-- [ ] **Performance**: Within 2x of existing QuadB64 performance  
+- [ ] **Performance**: Within 2x of existing QuadB64 performance
 - [ ] **Quality**: Position safety and roundtrip accuracy validated
 - [ ] **Integration**: Working examples with real Matryoshka models
 - [ ] **Documentation**: Clear specification and implementation guide
 
 **Go/No-Go Decision Points**:
+
 - **Week 2**: Basic encoding/decoding functional
 - **Week 3**: Performance baseline acceptable
 - **Week 4**: Position safety validation passed

@@ -4,11 +4,12 @@ This guide covers common issues and their solutions when using uubed.
 
 ## Installation Issues
 
-### Problem: "No module named 'uubed._native'"
+### Problem: "No module named 'uubed.\_native'"
 
 **Symptom**: ImportError when trying to use uubed after installation.
 
 **Solution**:
+
 ```bash
 # Ensure you have the latest pip
 pip install --upgrade pip
@@ -22,6 +23,7 @@ pip install --force-reinstall uubed
 **Symptom**: Compilation errors during installation on Apple Silicon.
 
 **Solution**:
+
 ```bash
 # Install Rust if not already installed
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -43,18 +45,21 @@ maturin develop --release
 **Possible causes and solutions**:
 
 1. **Native module not loaded**:
+
    ```python
    import uubed
    print(uubed._has_native)  # Should be True
    ```
 
-2. **Debug build instead of release**:
+1. **Debug build instead of release**:
+
    ```bash
    # Reinstall with release optimizations
    pip install --force-reinstall uubed
    ```
 
-3. **Input data type issues**:
+1. **Input data type issues**:
+
    ```python
    # Ensure proper data types
    import numpy as np
@@ -68,6 +73,7 @@ maturin develop --release
 **Symptom**: ValueError when encoding embeddings.
 
 **Solution**:
+
 ```python
 # Ensure values are in valid range [0, 255] for uint8
 embedding = np.clip(embedding * 255, 0, 255).astype(np.uint8)
@@ -94,6 +100,7 @@ decoded = decode(encoded)  # Only works with eq64
 **Solutions**:
 
 1. **Ensure proper field configuration**:
+
    ```json
    // Elasticsearch mapping
    {
@@ -108,7 +115,8 @@ decoded = decode(encoded)  # Only works with eq64
    }
    ```
 
-2. **Use exact match queries**:
+1. **Use exact match queries**:
+
    ```python
    # Use term query, not match query
    query = {"term": {"embedding": encoded_string}}
@@ -121,6 +129,7 @@ decoded = decode(encoded)  # Only works with eq64
 **Symptom**: Memory errors when encoding many embeddings.
 
 **Solution**:
+
 ```python
 # Process in smaller batches
 batch_size = 1000
@@ -133,19 +142,24 @@ for i in range(0, len(embeddings), batch_size):
 ## Common Error Messages
 
 ### "Embedding must be 1-dimensional"
+
 Ensure your embedding is flattened:
+
 ```python
 embedding = embedding.flatten()
 ```
 
 ### "Cannot encode NaN values"
+
 Check for and handle NaN values:
+
 ```python
 if np.isnan(embedding).any():
     embedding = np.nan_to_num(embedding, 0)
 ```
 
 ### "Incompatible alphabet at position X"
+
 This indicates corrupted encoded data. Ensure encoded strings aren't modified.
 
 ## Getting Help
@@ -153,9 +167,9 @@ This indicates corrupted encoded data. Ensure encoded strings aren't modified.
 If you encounter issues not covered here:
 
 1. Check the [GitHub Issues](https://github.com/twardoch/uubed/issues)
-2. Review the [API documentation](api-reference.html)
-3. Ask in [GitHub Discussions](https://github.com/twardoch/uubed/discussions)
-4. File a bug report with:
+1. Review the [API documentation](api-reference.html)
+1. Ask in [GitHub Discussions](https://github.com/twardoch/uubed/discussions)
+1. File a bug report with:
    - Python version
    - uubed version
    - Minimal reproducible example

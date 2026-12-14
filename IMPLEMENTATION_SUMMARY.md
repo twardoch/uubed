@@ -9,11 +9,13 @@ This implementation adds git-tag-based semantic versioning, automated testing, a
 ### 1. Git-Tag-Based Semversioning
 
 **Files created/modified:**
+
 - `scripts/get_version.py` – Detects version from latest git tag
 - `pyproject.toml` – Updated to use git tag versioning
 - `research/__init__.py` – Maintains fallback version
 
 **How it works:**
+
 - Reads version from latest git tag (format: `v1.2.3`)
 - Falls back to version in `research/__init__.py` if no tags exist
 - Validates semantic versioning format
@@ -22,10 +24,12 @@ This implementation adds git-tag-based semantic versioning, automated testing, a
 ### 2. Comprehensive Test Suite
 
 **Files created:**
+
 - `tests/test_version.py` – Tests version handling
 - `tests/test_build.py` – Tests build system functionality
 
 **Test coverage:**
+
 - Version script behavior and fallback logic
 - Build system integration with Hatch
 - Pip installation from source
@@ -35,6 +39,7 @@ This implementation adds git-tag-based semantic versioning, automated testing, a
 ### 3. Local Build and Release Scripts
 
 **Files created:**
+
 - `scripts/build.py` – Build automation with platform support
 - `scripts/test.py` – Test runner with multiple options
 - `scripts/release.py` – Complete release automation
@@ -42,6 +47,7 @@ This implementation adds git-tag-based semantic versioning, automated testing, a
 - `Makefile` – Make-based task runner
 
 **Features:**
+
 - Clean, build, and test automation
 - Release dry-run capabilities
 - Multi-platform support
@@ -51,11 +57,13 @@ This implementation adds git-tag-based semantic versioning, automated testing, a
 ### 4. GitHub Actions CI/CD Pipeline
 
 **Files created/modified:**
+
 - `.github/workflows/ci.yml` – CI with comprehensive testing
 - `.github/workflows/release.yml` – Git tag-triggered releases
 - `.github/workflows/build-wheels.yml` – Multi-platform wheel building
 
 **Workflow features:**
+
 - Multi-platform testing (Linux, Windows, macOS)
 - Multi-version Python support (3.10, 3.11, 3.12)
 - Version consistency validation
@@ -65,6 +73,7 @@ This implementation adds git-tag-based semantic versioning, automated testing, a
 ### 5. Multi-Platform Binary Builds
 
 **Implementation:**
+
 - Builds wheels for all major platforms
 - Tests wheel installation on each platform
 - Collects and uploads build artifacts
@@ -73,6 +82,7 @@ This implementation adds git-tag-based semantic versioning, automated testing, a
 ### 6. Release Artifact Generation
 
 **Features:**
+
 - Source distributions (`.tar.gz`)
 - Platform-specific wheels (`.whl`)
 - GitHub release artifacts
@@ -81,6 +91,7 @@ This implementation adds git-tag-based semantic versioning, automated testing, a
 ### 7. Documentation
 
 **Files created:**
+
 - `BUILD_AND_RELEASE.md` – User guide
 - `IMPLEMENTATION_SUMMARY.md` – This file
 
@@ -109,17 +120,20 @@ make release
 ### Release Process
 
 1. **Prepare release:**
+
    ```bash
    python scripts/release.py --dry-run
    ```
 
-2. **Create and push tag:**
+1. **Create and push tag:**
+
    ```bash
    git tag -a v1.2.3 -m "Release 1.2.3"
    git push origin v1.2.3
    ```
 
-3. **GitHub Actions automatically:**
+1. **GitHub Actions automatically:**
+
    - Builds on all platforms
    - Runs comprehensive tests
    - Creates GitHub release
@@ -130,9 +144,9 @@ make release
 ### Version Detection Logic
 
 1. Check for latest git tag matching `v*` pattern
-2. Validate semantic versioning format
-3. Fall back to `research/__init__.py` version
-4. Fail with error if no valid version found
+1. Validate semantic versioning format
+1. Fall back to `research/__init__.py` version
+1. Fail with error if no valid version found
 
 ### Build System Integration
 
@@ -158,16 +172,19 @@ make release
 ## Artifacts Generated
 
 ### Local Build
+
 - `dist/` directory with wheels and source distributions
 - Coverage reports
 - Test results
 
 ### GitHub Release
+
 - Source distribution (`.tar.gz`)
 - Wheel files for all platforms
 - Release notes from git commits
 
 ### PyPI Package
+
 - Automatically published on tag push
 - Includes all platform wheels
 - Proper metadata and dependencies
@@ -182,20 +199,22 @@ make release
 ## Benefits
 
 1. **Automated Versioning:** No manual version bumping needed
-2. **Multi-Platform Support:** Works on Linux, Windows, macOS
-3. **Comprehensive Testing:** Catches issues early
-4. **Easy Local Development:** Simple scripts for common tasks
-5. **Production-Ready Releases:** Automated, tested, and validated
-6. **Clear Documentation:** Easy to understand and maintain
+1. **Multi-Platform Support:** Works on Linux, Windows, macOS
+1. **Comprehensive Testing:** Catches issues early
+1. **Easy Local Development:** Simple scripts for common tasks
+1. **Production-Ready Releases:** Automated, tested, and validated
+1. **Clear Documentation:** Easy to understand and maintain
 
 ## Prerequisites
 
 ### For Local Development
+
 - Python 3.10+
 - Git
 - Hatch (`pip install hatch`)
 
 ### For GitHub Actions
+
 - Repository secrets configured (PYPI_TOKEN)
 - GitHub Actions enabled
 - PyPI account and package name
@@ -212,6 +231,7 @@ Local Development → Tests → Build → Git Tag → GitHub Actions → Release
 ## Result
 
 The uubed project now has:
+
 - Git-tag-based semversioning
 - Comprehensive test suite
 - Local build and release scripts

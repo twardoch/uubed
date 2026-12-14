@@ -11,14 +11,17 @@ encode(embedding, method="auto", validate=True)
 Converts an embedding vector into a position-safe string.
 
 **Parameters:**
+
 - **embedding** (*array-like*): The embedding vector to encode. Accepts numpy arrays, lists, or bytes.
 - **method** (*str*): Encoding method. Options: "auto", "eq64", "shq64", "t8q64", "zoq64"
 - **validate** (*bool*): Validates that input values are within [0, 255]
 
 **Returns:**
+
 - **str**: Position-safe encoded string
 
 **Example:**
+
 ```python
 import numpy as np
 from uubed import encode
@@ -36,15 +39,19 @@ decode(encoded_string)
 Reverses Eq64 encoding back to the original embedding vector.
 
 **Parameters:**
+
 - **encoded_string** (*str*): The string to decode
 
 **Returns:**
+
 - **bytes**: Decoded embedding
 
 **Raises:**
+
 - **ValueError**: If the string wasn't encoded with Eq64
 
 **Example:**
+
 ```python
 decoded = decode(encoded_string)
 embedding = np.frombuffer(decoded, dtype=np.uint8)
@@ -106,9 +113,11 @@ encoded = q64_encode(data_bytes)
 Basic Q64 encoding without dots. Used internally by other encoders.
 
 **Parameters:**
+
 - **data_bytes** (*bytes*): Raw bytes to encode
 
 **Returns:**
+
 - **str**: Q64 encoded string
 
 ### q64_decode()
@@ -122,9 +131,11 @@ decoded = q64_decode(encoded_string)
 Basic Q64 decoding.
 
 **Parameters:**
+
 - **encoded_string** (*str*): Q64 encoded string
 
 **Returns:**
+
 - **bytes**: Decoded bytes
 
 ## Constants
@@ -186,6 +197,7 @@ Functions raise standard exceptions:
 - **IndexError**: Invalid positions in encoded strings
 
 Example:
+
 ```python
 try:
     encoded = encode(embedding, method="invalid")

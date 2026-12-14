@@ -5,12 +5,12 @@ This document provides practical examples of integrating uubed position-safe enc
 ## Table of Contents
 
 1. [Pinecone Integration](#pinecone-integration)
-2. [Weaviate Integration](#weaviate-integration)
-3. [Qdrant Integration](#qdrant-integration)
-4. [ChromaDB Integration](#chromadb-integration)
-5. [Elasticsearch Integration](#elasticsearch-integration)
-6. [Performance Comparisons](#performance-comparisons)
-7. [Best Practices](#best-practices)
+1. [Weaviate Integration](#weaviate-integration)
+1. [Qdrant Integration](#qdrant-integration)
+1. [ChromaDB Integration](#chromadb-integration)
+1. [Elasticsearch Integration](#elasticsearch-integration)
+1. [Performance Comparisons](#performance-comparisons)
+1. [Best Practices](#best-practices)
 
 ## Pinecone Integration
 

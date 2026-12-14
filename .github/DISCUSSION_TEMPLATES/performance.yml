@@ -4,9 +4,8 @@ body:
     attributes:
       value: |
         ## Performance Discussion
-        
-        Share performance results, optimizations, or questions about uubed's performance characteristics.
 
+        Share performance results, optimizations, or questions about uubed's performance characteristics.
   - type: dropdown
     id: performance-topic
     attributes:
@@ -22,7 +21,6 @@ body:
         - Scaling Characteristics
     validations:
       required: true
-
   - type: textarea
     id: benchmark-results
     attributes:
@@ -35,13 +33,12 @@ body:
         - Hardware specifications
         - Timing results or throughput numbers
         - Memory usage measurements
-        
+
         Example:
         Method: Eq64
         Input: 1000 embeddings, 1024 bytes each
         Hardware: Apple M1 Pro, 16GB RAM
         Results: 45ms total, 234 MB/s throughput
-
   - type: textarea
     id: environment
     attributes:
@@ -57,24 +54,18 @@ body:
         - Compilation flags (if built from source):
     validations:
       required: true
-
   - type: textarea
     id: comparison
     attributes:
       label: Comparison or Context
       description: How does this compare to other libraries, previous versions, or expected performance?
-      placeholder: |
-        - Comparison with other encoding libraries
-        - Performance vs previous uubed versions  
-        - Expected vs actual performance
-        - Performance goals or requirements
-
+      placeholder: "- Comparison with other encoding libraries\n- Performance vs previous uubed versions  \n- Expected vs actual performance\n- Performance goals or requirements\n"
   - type: textarea
     id: questions
     attributes:
       label: Questions or Discussion Points
       description: What would you like to discuss about these performance characteristics?
-      placeholder: |
+      placeholder: |-
         - Questions about the results
         - Ideas for optimization
         - Unexpected behavior

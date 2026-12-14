@@ -52,11 +52,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Build system**: `pyproject.toml` had `source = "code"` pointing to a script
   that `print()`s a version rather than defining `__version__`; hatchling's
-  `code` source requires a module-level `__version__` variable.  Replaced with
+  `code` source requires a module-level `__version__` variable. Replaced with
   `hatch-vcs` (`source = "vcs"`).
 - **`test_version_fallback`**: the fallback path lookup was one `.parent` too
   many, causing the test to silently return the hardcoded default `"0.1.0"`
-  instead of the mock `"0.2.0"`.  Fixed by checking `Path(__file__).parent`
+  instead of the mock `"0.2.0"`. Fixed by checking `Path(__file__).parent`
   first (script sits next to `research/`), then `Path(__file__).parent.parent`
   (script in `scripts/` subdirectory), then `os.getcwd()`.
 
@@ -65,6 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 #### Latest Updates - July 2025
+
 - **Research Code Validation**: Created `test_research.py` to validate the voyemb.py research script
 - **Project Health Check**: Verified current project status and organization
 - **Documentation Review**: Analyzed current PLAN.md and TODO.md status
@@ -82,12 +83,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Phase 1: Python Package Foundation - Initial Implementation
 
 ##### Package Structure & Refactoring
+
 - [x] Created package structure: `mkdir -p src/uubed/encoders`
 - [x] Created `src/uubed/__init__.py` with version and exports
 - [x] Created `src/uubed/encoders/__init__.py`
 - [x] Updated `src/uubed/__version__.py` with version "0.1.0"
 
 ##### Q64 Base Codec Implementation
+
 - [x] Extracted base Q64 codec to `src/uubed/encoders/q64.py`
 - [x] Defined position-dependent alphabets constants
 - [x] Implemented `q64_encode()` function with proper docstrings
@@ -96,6 +99,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [x] Added validation for character positions and alphabets
 
 ##### Specialized Encoder Implementations
+
 - [x] Created `src/uubed/encoders/eq64.py` - Full embedding encoder with dots
 - [x] Implemented `eq64_encode()` with dot insertion every 8 characters
 - [x] Implemented `eq64_decode()` by removing dots and using q64_decode
@@ -110,6 +114,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [x] Added support for quantization to 2 bits per dimension
 
 ##### High-Level API
+
 - [x] Created `src/uubed/api.py` with unified interface
 - [x] Implemented `encode()` function with method selection
 - [x] Added automatic method selection for "auto" parameter
@@ -118,6 +123,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [x] Supported numpy arrays, lists, and bytes as input
 
 ##### Testing Suite
+
 - [x] Created `tests/test_encoders.py`
 - [x] Wrote tests for Q64 encode/decode roundtrip
 - [x] Tested position safety (characters in correct alphabets)
@@ -130,6 +136,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [x] All tests passing (9 tests)
 
 ##### Benchmarking
+
 - [x] Created `benchmarks/` directory
 - [x] Wrote basic benchmark script for encoding performance
 - [x] Established baseline performance metrics:
@@ -142,6 +149,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Phase 2: Rust Core Implementation
 
 ##### Rust Project Setup
+
 - [x] Created Rust workspace structure
 - [x] Created `rust/` directory with Cargo.toml
 - [x] Set up uubed-core library crate
@@ -149,30 +157,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [x] Added maturin build configuration
 
 ##### Rust Q64 Codec Implementation
+
 - [x] Implemented Q64 encoder in Rust with const lookup tables
 - [x] Built compile-time reverse lookup table using const functions
 - [x] Added SIMD optimization placeholders
 - [x] Achieved 40-105x performance improvement over Python
 
 ##### Rust Encoder Implementations
+
 - [x] Implemented SimHash encoder (1.7-9.7x speedup)
 - [x] Implemented Top-k encoder (needs optimization)
 - [x] Implemented Z-order encoder (60-1600x speedup!)
 - [x] All encoders use efficient bit manipulation
 
 ##### PyO3 Python Bindings
+
 - [x] Created bindings for all encoders
 - [x] Fixed module naming (changed to `_native`)
 - [x] Built release wheels for Python 3.12
 - [x] Successfully integrated with Python API
 
 ##### Native Integration
+
 - [x] Created native_wrapper.py with fallback support
 - [x] Updated API to use native functions when available
 - [x] Fixed import conflicts and module structure
 - [x] Maintained backward compatibility
 
 ##### Performance Results
+
 - [x] Benchmarked native vs pure Python:
   - Q64: 40-105x faster (exceeding 10x goal!)
   - SimHash: 1.7-9.7x faster
@@ -183,24 +196,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Phase 3: Integration & Packaging
 
 ##### CI/CD Pipeline
+
 - [x] Created GitHub Actions workflow for multi-platform builds
 - [x] Configured testing matrix for Python 3.10-3.12
 - [x] Set up automatic wheel building with maturin-action
 - [x] Added coverage reporting and artifact uploads
 
 ##### Build System
+
 - [x] Replaced hatchling with maturin as build backend
 - [x] Configured workspace-level Cargo.toml
 - [x] Added maturin configuration to pyproject.toml
 - [x] Successfully building wheels for all platforms
 
 ##### Documentation
+
 - [x] Created comprehensive README with performance results
 - [x] Added Quick Start guide (docs/quickstart.md)
 - [x] Created API reference (docs/api.md)
 - [x] Updated with integration examples
 
 ##### Package Testing
+
 - [x] Built release wheels successfully
 - [x] Tested installation from wheel
 - [x] All tests passing (9/9)
@@ -209,25 +226,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Phase 4: Publishing & Distribution ✅ COMPLETED
 
 ##### Pre-Release Validation
+
 - [x] Update version numbers consistently across all files
 - [x] Create comprehensive README with badges and examples
 - [x] Update all documentation files (PROJECT, PROGRESS, PLAN, TODO)
 - [x] Review and consolidate change tracking
 
 ##### Package Preparation
+
 - [x] Created release preparation scripts (scripts/prepare_release.py)
 - [x] Created package testing script (scripts/test_package.py)
 - [x] Successfully built wheels with maturin
 - [x] Built source distribution
 - [x] Verified all tests passing (9/9)
 - [x] Confirmed native module performance (30-58x speedup)
-- [x] Upload to TestPyPI for validation  
+- [x] Upload to TestPyPI for validation
 - [x] Test installation from TestPyPI
 - [x] Final PyPI upload completed (v1.0.1, v1.0.2, v1.0.3 published)
 
 #### Phase 5: Project Restructuring & Multi-Repository Organization ✅ COMPLETED
 
 ##### Repository Architecture
+
 - [x] Restructured project into multi-repository architecture:
   - `uubed` (main) - Project coordination and documentation
   - `uubed-rs` - High-performance Rust implementation
@@ -238,6 +258,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [x] Expanded and aligned PLAN.md & TODO.md in every repository
 
 ##### Continuous Integration & Automation
+
 - [x] Created cross-repository orchestration workflows:
   - `orchestrate-builds.yml` - Triggers builds in order (rs → py → docs)
   - `nightly-benchmarks.yml` - Automated performance regression detection
@@ -246,6 +267,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [x] Established release tagging policy with proper dependency order
 
 ##### Community Infrastructure
+
 - [x] Created comprehensive community guidelines:
   - `CODE_OF_CONDUCT.md` - Community standards and enforcement
   - `CONTRIBUTING.md` - Multi-repository contribution workflows
@@ -260,6 +282,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Integration help template
 
 ##### Research & Strategic Direction
+
 - [x] Organized research materials:
   - Moved development notes from `work/` to `research/` directory
   - Created comprehensive glossary (`research/glossary.md`)
@@ -271,6 +294,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Identified competitive advantages and implementation phases
 
 ##### Documentation Enhancement
+
 - [x] Enhanced main README.md:
   - Added project structure overview
   - Integrated performance benchmarks with collapsible sections
@@ -282,6 +306,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Release coordination documentation
 
 ##### Project Management
+
 - [x] Updated PLAN.md to reflect completed milestones
 - [x] Created structured task tracking across repositories
 - [x] Established clear governance model for multi-repo coordination
@@ -289,6 +314,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Phase 6: Advanced Project Infrastructure & Matryoshka Integration ✅ COMPLETED
 
 ##### Matryoshka Embeddings Research & Specification
+
 - [x] **Comprehensive Research Analysis**: Detailed analysis of current Matryoshka embedding adoption
   - Evaluated OpenAI text-embedding-3, Nomic Embed, Alibaba GTE implementations
   - Analyzed market trends and competitive landscape
@@ -304,6 +330,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Integration testing with real Matryoshka models
 
 ##### Advanced Project Automation
+
 - [x] **Cross-Repository Project Dashboard**: Automated project health monitoring system
   - Real-time metrics collection across all repositories
   - Interactive HTML dashboard with health indicators
@@ -321,6 +348,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Community engagement analysis and reporting
 
 ##### Vector Database Integration Examples
+
 - [x] **Comprehensive Integration Guide**: Production-ready examples for major vector databases
   - Pinecone integration with progressive Matryoshka retrieval
   - Weaviate schema setup with QuadB64 property management
@@ -332,6 +360,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Best practices for metadata organization and error handling
 
 ##### Enhanced Documentation & Templates
+
 - [x] **Release Management Templates**: Standardized release communication framework
   - Blog-style release post templates with performance highlights
   - Community contribution recognition framework
@@ -344,11 +373,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 #### Project Management
+
 - **PROJECT.md Updates**: Ensured PROJECT.md is updated as the authoritative source of truth
 - **Changelog Aggregation**: Copied accomplishments from sub-repos to top-level CHANGELOG.md after each milestone
 - **Release Posts**: Published blog-style release posts in tandem with version tags
 
 #### Research & Ideation
+
 - **Mq64 Prototype**: Prototyped Mq64 (Matryoshka QuadB64) encoding scheme
 - **Quantization Research**: Researched quantization-aware position-safe encoding
 - **Performance Benchmarks**: Created performance comparison benchmarks against industry standards
@@ -366,6 +397,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Build System**: Successfully integrated maturin with Python packaging.
 - **Documentation**: All documentation files updated to reflect current project status.
 - **Multi-Repository Coordination**: Established proper CI/CD pipelines and cross-repository communication patterns.
+
 ## Unreleased — release tooling
 
 Added consistent publish/build/test scripts; Hatch VCS Python versions and synchronized Cargo workspace releases. Excluded local corpora, databases, credentials, generated versions and agent state from Git/package inputs. Removed conflicting auto-publish jobs and broad site upload workflows.
@@ -376,7 +408,7 @@ The live v1.0.12 attempt exposed two gaps: Cargo's broad include globs admitted 
 
 Regression checks reproduced both failures before the fix. After the fix, all 12 shared release tests and the three-crate packaging canary test passed. Built the native wheel, source distribution, and both Cargo archives directly from the real working tree with the original .DS_Store present; archive checks and compilation of both packaged crates passed. No runtime Rust code changed.
 
-The failed v1.0.12 tag remains local and unchanged; the remote has no such tag. No live push/upload was performed during repair. Because the fix changes source, rerun the normal ./publish.sh command to create the next patch version (v1.0.13); --resume v1.0.12 is inappropriate for this modified checkout. Verification artifacts are outside publish destinations in ignored research/releases/packaging-fix-h0cmw4d_/artifacts.
+The failed v1.0.12 tag remains local and unchanged; the remote has no such tag. No live push/upload was performed during repair. Because the fix changes source, rerun the normal ./publish.sh command to create the next patch version (v1.0.13); --resume v1.0.12 is inappropriate for this modified checkout. Verification artifacts are outside publish destinations in ignored research/releases/packaging-fix-h0cmw4d\_/artifacts.
 
 ## 2026-09-12 — License-file release validation
 

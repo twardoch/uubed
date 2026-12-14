@@ -57,6 +57,7 @@ Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `perf`.
 Scopes: `hub`, `py`, `rs`, `docs`, `ci`.
 
 Examples:
+
 ```
 feat(hub): switch version source to hatch-vcs
 fix(py): clamp T8q64 indices to 255 for embeddings >256 dims

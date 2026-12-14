@@ -9,18 +9,20 @@ We pledge to act in ways that foster an open, welcoming, and inclusive community
 ## Our Standards
 
 **Positive behavior includes:**
-* Welcoming language
-* Respect for different viewpoints and experiences
-* Constructive criticism
-* Community-focused decisions
-* Empathy toward other members
+
+- Welcoming language
+- Respect for different viewpoints and experiences
+- Constructive criticism
+- Community-focused decisions
+- Empathy toward other members
 
 **Unacceptable behavior includes:**
-* Sexualized language or imagery
-* Trolling, insults, and personal/political attacks
-* Public or private harassment
-* Publishing private information without permission
-* Inappropriate conduct in professional settings
+
+- Sexualized language or imagery
+- Trolling, insults, and personal/political attacks
+- Public or private harassment
+- Publishing private information without permission
+- Inappropriate conduct in professional settings
 
 ## Enforcement Responsibilities
 

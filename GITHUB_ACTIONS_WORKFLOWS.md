@@ -327,8 +327,8 @@ jobs:
 ## Setup Instructions
 
 1. Add or update the workflow files above
-2. Add `PYPI_TOKEN` to your repository secrets
-3. Push a tag to test the release workflow
+1. Add `PYPI_TOKEN` to your repository secrets
+1. Push a tag to test the release workflow
 
 ## Notes
 

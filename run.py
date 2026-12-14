@@ -10,6 +10,7 @@ import subprocess
 import argparse
 from pathlib import Path
 
+
 def run_command(cmd, cwd=None):
     """Run a command and return success status."""
     print(f"🔧 Running: {' '.join(cmd)}")
@@ -22,6 +23,7 @@ def run_command(cmd, cwd=None):
     except FileNotFoundError as e:
         print(f"❌ Command not found: {e}")
         return False
+
 
 def main():
     """Main entry point."""
@@ -42,17 +44,17 @@ Available commands:
   release     - Create a release (dry run)
   version     - Show current version
   ci          - Run CI-like checks (test-all + build)
-        """
+        """,
     )
-    
+
     parser.add_argument("command", help="Command to run")
     parser.add_argument("args", nargs="*", help="Additional arguments")
-    
+
     args = parser.parse_args()
-    
+
     # Change to project root
     script_dir = Path(__file__).parent
-    
+
     # Map commands to their implementations
     commands = {
         "test": ["python", "scripts/test.py"],
@@ -61,7 +63,10 @@ Available commands:
         "build": ["python", "scripts/build.py"],
         "build-clean": ["python", "scripts/build.py", "--clean"],
         "build-release": ["python", "scripts/build.py", "--release", "--clean"],
-        "clean": ["python", "-c", """
+        "clean": [
+            "python",
+            "-c",
+            """
 import shutil
 import os
 from pathlib import Path
@@ -85,9 +90,13 @@ for root, dirs, files in os.walk('.'):
             os.remove(os.path.join(root, f))
 
 print('🧹 Cleaned build artifacts')
-        """],
+        """,
+        ],
         "install": ["pip", "install", "-e", "."],
-        "dev": ["python", "-c", """
+        "dev": [
+            "python",
+            "-c",
+            """
 import subprocess
 import sys
 
@@ -101,7 +110,8 @@ for cmd in commands:
     subprocess.run(cmd, check=True)
 
 print('✅ Development environment set up')
-        """],
+        """,
+        ],
         "lint": ["python", "scripts/test.py", "--lint"],
         "format": ["python", "scripts/test.py", "--format"],
         "type-check": ["python", "scripts/test.py", "--type-check"],
@@ -109,7 +119,10 @@ print('✅ Development environment set up')
         "release-real": ["python", "scripts/release.py"],
         "version": ["python", "scripts/get_version.py"],
         "check-deps": ["python", "scripts/build.py", "--check-deps"],
-        "ci": ["python", "-c", """
+        "ci": [
+            "python",
+            "-c",
+            """
 import subprocess
 import sys
 
@@ -126,24 +139,26 @@ for cmd in commands:
         sys.exit(1)
 
 print('✅ CI checks passed')
-        """]
+        """,
+        ],
     }
-    
+
     if args.command not in commands:
         print(f"❌ Unknown command: {args.command}")
         print("Available commands:")
         for cmd in commands:
             print(f"  {cmd}")
         sys.exit(1)
-    
+
     # Build command with additional args
     cmd = commands[args.command] + args.args
-    
+
     # Run the command
     success = run_command(cmd, cwd=script_dir)
-    
+
     if not success:
         sys.exit(1)
+
 
 if __name__ == "__main__":
     main()

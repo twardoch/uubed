@@ -3,6 +3,7 @@
 Use this template for creating blog-style release posts when publishing new versions.
 
 ## Release Post Title
+
 ```
 🚀 uubed v{VERSION}: {MAJOR_HIGHLIGHT}
 ```
@@ -10,7 +11,8 @@ Use this template for creating blog-style release posts when publishing new vers
 ## Release Post Structure
 
 ### Opening
-```markdown
+
+````markdown
 We're excited to announce the release of uubed v{VERSION}! This release brings {BRIEF_SUMMARY}.
 
 ## 🎉 What's New
@@ -44,7 +46,7 @@ pip install uubed=={VERSION}
 
 # Rust
 cargo add uubed@{VERSION}
-```
+````
 
 ## 🙏 Contributors
 
@@ -55,12 +57,13 @@ Thanks to all contributors who made this release possible:
 
 - [Full Changelog](https://github.com/twardoch/uubed/blob/main/CHANGELOG.md)
 - [Documentation](https://uubed.readthedocs.io/)
-- [PyPI Package](https://pypi.org/project/uubed/{VERSION}/)
-- [Crates.io Package](https://crates.io/crates/uubed/{VERSION})
+- [PyPI Package](https://pypi.org/project/uubed/%7BVERSION%7D/)
+- [Crates.io Package](https://crates.io/crates/uubed/%7BVERSION%7D)
 
----
+______________________________________________________________________
 
 Have questions or feedback? Join the discussion in our [GitHub Discussions](https://github.com/twardoch/uubed/discussions)!
+
 ```
 
 ## Example Release Post
@@ -84,15 +87,17 @@ We're excited to announce the release of uubed v1.1.0! This release brings signi
 ## 📈 Performance Improvements
 
 ```
+
 Benchmark: 1000 embeddings (1024 bytes each)
 Hardware: Apple M1 Pro
 
-Method    v1.0.x     v1.1.0     Improvement
-------------------------------------------
-Eq64      45ms       12ms       3.75x faster
-Shq64     156ms      89ms       1.75x faster
-T8q64     78ms       34ms       2.29x faster
-```
+## Method v1.0.x v1.1.0 Improvement
+
+Eq64 45ms 12ms 3.75x faster
+Shq64 156ms 89ms 1.75x faster
+T8q64 78ms 34ms 2.29x faster
+
+````
 
 ## 🔧 Breaking Changes
 
@@ -115,13 +120,14 @@ pip install uubed==1.1.0
 
 # Rust  
 cargo add uubed@1.1.0
-```
+````
 
 ## 🙏 Contributors
 
 Thanks to all contributors who made this release possible:
+
 - @contributor1 - SIMD implementations
-- @contributor2 - Matryoshka embedding support  
+- @contributor2 - Matryoshka embedding support
 - @contributor3 - Documentation improvements
 
 ## 🔗 Links
@@ -131,6 +137,6 @@ Thanks to all contributors who made this release possible:
 - [PyPI Package](https://pypi.org/project/uubed/1.1.0/)
 - [Crates.io Package](https://crates.io/crates/uubed/1.1.0)
 
----
+______________________________________________________________________
 
 Have questions or feedback? Join the discussion in our [GitHub Discussions](https://github.com/twardoch/uubed/discussions)!

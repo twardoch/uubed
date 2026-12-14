@@ -25,18 +25,21 @@ Report issues in the relevant repository:
 ### Code Contributions
 
 1. **Rust Core Development**
+
    - Performance improvements
    - New encoding schemes
    - SIMD implementations
    - Repository: [uubed-rs](https://github.com/twardoch/uubed-rs)
 
-2. **Python Development**
+1. **Python Development**
+
    - API enhancements
    - ML framework integrations
    - CLI improvements
    - Repository: [uubed-py](https://github.com/twardoch/uubed-py)
 
-3. **Documentation**
+1. **Documentation**
+
    - API docs
    - Tutorials and examples
    - Technical explanations
@@ -53,11 +56,11 @@ Report issues in the relevant repository:
 ### Development Setup
 
 1. Fork the relevant repository
-2. Clone your fork:
+1. Clone your fork:
    ```bash
    git clone https://github.com/YOUR-USERNAME/uubed-COMPONENT.git
    ```
-3. Create a feature branch:
+1. Create a feature branch:
    ```bash
    git checkout -b feature/your-feature-name
    ```
@@ -79,24 +82,27 @@ Report issues in the relevant repository:
 ### Submitting Pull Requests
 
 1. Push changes to your fork
-2. Open a PR against the `main` branch
-3. Fill out the PR template
-4. Wait for CI checks to complete
-5. Respond to feedback quickly
+1. Open a PR against the `main` branch
+1. Fill out the PR template
+1. Wait for CI checks to complete
+1. Respond to feedback quickly
 
 ## Code Style
 
 ### Rust
+
 - Format with `cargo fmt`
 - Lint with `cargo clippy`
 - Write idiomatic Rust
 
 ### Python
+
 - Follow PEP 8
 - Use type hints
 - Format with `black`, lint with `ruff`
 
 ### Documentation
+
 - Be clear and concise
 - Include working code examples
 - Match the existing structure
@@ -119,7 +125,7 @@ uubed is built for speed. When changing performance-sensitive parts:
 ## Questions?
 
 1. Check existing issues and discussions
-2. Start a discussion in [uubed](https://github.com/twardoch/uubed/discussions)
-3. Contact maintainers directly on GitHub
+1. Start a discussion in [uubed](https://github.com/twardoch/uubed/discussions)
+1. Contact maintainers directly on GitHub
 
 Every contribution counts. Thank you.

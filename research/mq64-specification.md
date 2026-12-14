@@ -1,8 +1,9 @@
 # Mq64 Encoding Specification
+
 ## Matryoshka Position-Safe Encoding for Hierarchical Embeddings
 
-**Version**: 1.0.0-draft  
-**Status**: Specification Draft  
+**Version**: 1.0.0-draft\
+**Status**: Specification Draft\
 **Target Implementation**: uubed v2.0.0
 
 ## Abstract
@@ -26,10 +27,10 @@ Standard Base64 encoding causes substring pollution in search engines. Mq64 main
 ### 1.3 Design Goals
 
 1. Hierarchical Position Safety: Prevent substring matches across and within hierarchy levels
-2. Progressive Decodability: Support decoding at any hierarchy level (64, 128, 256, 512, 1024+ dimensions)
-3. Compression Efficiency: Exploit redundancy between hierarchy levels
-4. Universal Compatibility: Work with any Matryoshka-trained embedding model
-5. Performance: Maintain encoding/decoding performance comparable to existing QuadB64 schemes
+1. Progressive Decodability: Support decoding at any hierarchy level (64, 128, 256, 512, 1024+ dimensions)
+1. Compression Efficiency: Exploit redundancy between hierarchy levels
+1. Universal Compatibility: Work with any Matryoshka-trained embedding model
+1. Performance: Maintain encoding/decoding performance comparable to existing QuadB64 schemes
 
 ## 2. Technical Specification
 
@@ -57,6 +58,7 @@ Level 4+ (dims 257+):   Extended Unicode mathematical symbols
 ```
 
 **Hierarchy Markers:**
+
 - `:` (colon) - Separates major hierarchy levels (every 64 dimensions)
 - `.` (dot) - Separates chunks within levels (every 4 characters, as in standard QuadB64)
 
@@ -133,8 +135,8 @@ def decode_mq64(encoded: str, target_dims: Optional[int] = None) -> bytes:
 Matryoshka embeddings often exhibit decreasing information density in higher dimensions. Mq64 exploits this through:
 
 1. Adaptive Quantization: Higher levels may use reduced precision (8-bit → 6-bit → 4-bit)
-2. Sparse Encoding: Near-zero values in higher dimensions compressed more aggressively
-3. Delta Encoding: Higher levels store differences from lower-level predictions
+1. Sparse Encoding: Near-zero values in higher dimensions compressed more aggressively
+1. Delta Encoding: Higher levels store differences from lower-level predictions
 
 #### 2.4.2 Level-Specific Optimization
 
@@ -379,30 +381,30 @@ def progressive_search(query_embedding, index):
 
 ### 5.1 Encoding Performance Targets
 
-| Operation | Target Performance | Baseline (Eq64) | Improvement |
-|-----------|-------------------|------------------|-------------|
-| Level 1 (64 dims) | 250+ MB/s | 234 MB/s | 1.1x |
-| Level 2 (128 dims) | 200+ MB/s | N/A | New |
-| Level 3 (256 dims) | 180+ MB/s | N/A | New |
-| Full (1024 dims) | 150+ MB/s | N/A | New |
-| Progressive Decode | 300+ MB/s | N/A | New |
+| Operation          | Target Performance | Baseline (Eq64) | Improvement |
+| ------------------ | ------------------ | --------------- | ----------- |
+| Level 1 (64 dims)  | 250+ MB/s          | 234 MB/s        | 1.1x        |
+| Level 2 (128 dims) | 200+ MB/s          | N/A             | New         |
+| Level 3 (256 dims) | 180+ MB/s          | N/A             | New         |
+| Full (1024 dims)   | 150+ MB/s          | N/A             | New         |
+| Progressive Decode | 300+ MB/s          | N/A             | New         |
 
 ### 5.2 Memory Efficiency Targets
 
-| Metric | Target | Benefit |
-|--------|--------|---------|
-| Storage Reduction | 2-5x vs separate level storage | Space efficiency |
-| Memory Overhead | < 5% vs single-level encoding | Memory efficiency |
-| Streaming Support | Constant memory usage | Scalability |
+| Metric            | Target                         | Benefit           |
+| ----------------- | ------------------------------ | ----------------- |
+| Storage Reduction | 2-5x vs separate level storage | Space efficiency  |
+| Memory Overhead   | < 5% vs single-level encoding  | Memory efficiency |
+| Streaming Support | Constant memory usage          | Scalability       |
 
 ### 5.3 Quality Metrics
 
-| Metric | Target | Verification |
-|--------|--------|-------------|
-| Position Safety | 100% substring pollution prevention | Automated testing |
-| Roundtrip Accuracy | 100% bit-perfect reconstruction | Unit tests |
+| Metric               | Target                                  | Verification          |
+| -------------------- | --------------------------------------- | --------------------- |
+| Position Safety      | 100% substring pollution prevention     | Automated testing     |
+| Roundtrip Accuracy   | 100% bit-perfect reconstruction         | Unit tests            |
 | Progressive Accuracy | > 99% semantic similarity at each level | Similarity benchmarks |
-| Error Detection | > 99.9% corruption detection rate | Fuzzing tests |
+| Error Detection      | > 99.9% corruption detection rate       | Fuzzing tests         |
 
 ## 6. Future Extensions
 
@@ -430,8 +432,8 @@ Mq64 advances position-safe encoding for hierarchical embeddings. By combining s
 
 The specification provides implementation guidance across programming languages and integration with existing vector search infrastructure, positioning uubed as a solution for next-generation embedding encoding.
 
----
+______________________________________________________________________
 
-**Document Status**: Draft v1.0.0  
-**Next Review**: After prototype implementation  
+**Document Status**: Draft v1.0.0\
+**Next Review**: After prototype implementation\
 **Implementation Target**: Q2 2025

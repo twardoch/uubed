@@ -4,7 +4,6 @@ body:
     attributes:
       value: |
         Thank you for starting a discussion! Please provide as much detail as possible to help the community assist you.
-
   - type: dropdown
     id: discussion-type
     attributes:
@@ -19,7 +18,6 @@ body:
         - Research Ideas
     validations:
       required: true
-
   - type: dropdown
     id: component
     attributes:
@@ -33,7 +31,6 @@ body:
         - Not sure
     validations:
       required: true
-
   - type: textarea
     id: description
     attributes:
@@ -42,7 +39,6 @@ body:
       placeholder: Please provide details about what you'd like to discuss...
     validations:
       required: true
-
   - type: textarea
     id: context
     attributes:
@@ -54,14 +50,9 @@ body:
         - Performance requirements
         - Integration constraints
         - Related research or resources
-
   - type: textarea
     id: environment
     attributes:
       label: Environment (if relevant)
       description: System and version information
-      placeholder: |
-        - OS: 
-        - Python version:
-        - uubed version:
-        - Hardware specs:
+      placeholder: "- OS: \n- Python version:\n- uubed version:\n- Hardware specs:"

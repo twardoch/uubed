@@ -8,7 +8,7 @@ The project spans several repositories:
 
 - **uubed** (main): Coordination and documentation
 - **uubed-rs**: Rust implementation
-- **uubed-py**: Python bindings  
+- **uubed-py**: Python bindings
 - **uubed-docs**: Documentation
 
 ## Getting Started
@@ -25,6 +25,7 @@ cd uubed
 ### 2. Set Up Development Environment
 
 #### For Python Development (uubed-py):
+
 ```bash
 # Create virtual environment
 python -m venv venv
@@ -35,6 +36,7 @@ pip install -e ".[dev]"
 ```
 
 #### For Rust Development (uubed-rs):
+
 ```bash
 # Install Rust
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -49,19 +51,21 @@ cargo test
 ### 3. Make Your Changes
 
 1. Create a new branch:
+
    ```bash
    git checkout -b feature/your-feature-name
    ```
 
-2. Make your changes following the coding standards
+1. Make your changes following the coding standards
 
-3. Write or update tests
+1. Write or update tests
 
-4. Update documentation if needed
+1. Update documentation if needed
 
 ### 4. Run Tests
 
 #### Python:
+
 ```bash
 uvx hatch test
 # or
@@ -69,6 +73,7 @@ pytest tests/
 ```
 
 #### Rust:
+
 ```bash
 cargo test
 cargo clippy
@@ -77,12 +82,14 @@ cargo clippy
 ## Coding Standards
 
 ### Python Code Style
+
 - Follow PEP 8
 - Use type hints
 - Max line length: 100 characters
 - Add docstrings for public functions
 
 Example:
+
 ```python
 def encode_embedding(
     data: np.ndarray,
@@ -102,11 +109,13 @@ def encode_embedding(
 ```
 
 ### Rust Code Style
+
 - Follow standard Rust formatting
 - Run `cargo fmt` before committing
 - Add documentation comments
 
 Example:
+
 ```rust
 /// Encode bytes using Q64 position-safe encoding
 /// 
@@ -147,17 +156,19 @@ fn test_new_feature() {
 When adding performance-critical code:
 
 1. Add benchmarks to track performance
-2. Compare with existing implementations
-3. Document performance characteristics
+1. Compare with existing implementations
+1. Document performance characteristics
 
 ## Documentation
 
 ### Code Documentation
+
 - All public APIs must have docstrings/doc comments
 - Include examples in documentation
 - Explain complex algorithms
 
 ### User Documentation
+
 - Update relevant .md files in docs/
 - Add examples for new features
 - Update the API reference
@@ -165,17 +176,20 @@ When adding performance-critical code:
 ## Pull Request Process
 
 1. **Before submitting:**
+
    - Ensure all tests pass
    - Run linters and formatters
    - Update documentation
    - Add entry to CHANGELOG.md
 
-2. **PR Description:**
+1. **PR Description:**
+
    - Clearly describe the changes
    - Reference related issues
    - Include benchmark results if relevant
 
-3. **Review Process:**
+1. **Review Process:**
+
    - Address feedback promptly
    - Keep PRs focused
    - Be patient
@@ -185,8 +199,8 @@ When adding performance-critical code:
 When reporting issues:
 
 1. Search existing issues first
-2. Use issue templates
-3. Provide:
+1. Use issue templates
+1. Provide:
    - Clear description
    - Minimal reproducible example
    - System information
@@ -199,12 +213,13 @@ When reporting issues:
 If your change affects multiple repositories:
 
 1. Create branches in all affected repos
-2. Submit PRs in dependency order (rs → py → docs)
-3. Link related PRs in descriptions
+1. Submit PRs in dependency order (rs → py → docs)
+1. Link related PRs in descriptions
 
 ### Release Process
 
 Releases follow semantic versioning:
+
 - MAJOR: Breaking API changes
 - MINOR: New features, backward compatible
 - PATCH: Bug fixes

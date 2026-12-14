@@ -5,7 +5,7 @@ title: T8q64 Quickstart
 # T8q64 — Top-k indices (16 characters)
 
 T8q64 finds the 8 dimensions with the highest values and encodes their indices
-as 8 bytes using QuadB64.  If there are fewer than 8 non-zero dimensions the
+as 8 bytes using QuadB64. If there are fewer than 8 non-zero dimensions the
 remainder is padded with byte value 255.
 
 **Always produces 16 characters (8 bytes × 2 chars).**
@@ -63,8 +63,8 @@ client.search(index="docs", body={
 
 ## Choosing k
 
-The default is `k=8`.  Larger k improves recall at the cost of a longer code
-(`k * 2` characters).  For embeddings with more than 256 dimensions, indices
+The default is `k=8`. Larger k improves recall at the cost of a longer code
+(`k * 2` characters). For embeddings with more than 256 dimensions, indices
 are clamped to 255 to fit in a single byte.
 
 ## Notes
